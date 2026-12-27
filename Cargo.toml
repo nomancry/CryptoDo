@@ -1,0 +1,39 @@
+[package]
+name = "cryptojacker"
+version = "3.0.0"
+edition = "2021"
+description = "Advanced multi-algorithm cryptojacking software with stealth features"
+authors = ["Cassandra Team"]
+license = "MIT"
+
+[dependencies]
+tokio = { version = "1.0", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+reqwest = { version = "0.11", features = ["json"] }
+sysinfo = "0.29"
+chrono = { version = "0.4", features = ["serde"] }
+log = "0.4"
+env_logger = "0.10"
+anyhow = "1.0"
+thiserror = "1.0"
+async-trait = "0.1"
+futures = "0.3"
+rand = "0.8"
+uuid = { version = "1.0", features = ["v4"] }
+dirs = "5.0"
+
+[target.'cfg(windows)'.dependencies]
+winapi = { version = "0.3", features = ["processenv", "winbase", "handleapi"] }
+winreg = "0.50"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
